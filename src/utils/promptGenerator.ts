@@ -47,13 +47,21 @@ export function generateAgentPrompt(
   lines.push("");
   lines.push("## Konteks Proyek");
   lines.push(`- Proyek: ${project.name}`);
-  lines.push(`- Deskripsi: ${project.description}`);
-  lines.push(`- Tech stack: ${project.techStack.join(", ")}`);
-  lines.push("- Konteks repo:");
-  lines.push(...indentBlock(project.repoContext, "  "));
-  lines.push("");
-  lines.push("### Aturan global (non-negotiable)");
-  lines.push(...renderList(project.globalRules, "1."));
+  if (project.description.trim().length > 0) {
+    lines.push(`- Deskripsi: ${project.description}`);
+  }
+  if (project.techStack.length > 0) {
+    lines.push(`- Tech stack: ${project.techStack.join(", ")}`);
+  }
+  if (project.repoContext.trim().length > 0) {
+    lines.push("- Konteks repo:");
+    lines.push(...indentBlock(project.repoContext, "  "));
+  }
+  if (project.globalRules.length > 0) {
+    lines.push("");
+    lines.push("### Aturan global (non-negotiable)");
+    lines.push(...renderList(project.globalRules, "1."));
+  }
 
   lines.push("");
   lines.push("## Tujuan Workflow");

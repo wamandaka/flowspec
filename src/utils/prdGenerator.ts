@@ -65,7 +65,9 @@ export function generatePRD(workspace: Workspace, workflow: Workflow): string {
   lines.push("");
   lines.push("## 1. Ringkasan & Tujuan");
   lines.push(`- Proyek: ${project.name}`);
-  lines.push(`- Deskripsi proyek: ${project.description}`);
+  if (project.description.trim().length > 0) {
+    lines.push(`- Deskripsi proyek: ${project.description}`);
+  }
   lines.push(`- Tipe workflow: ${workflowTypeLabels[workflow.type]}`);
   lines.push(
     `- Progres: ${summary.done} dari ${summary.total} task selesai (${summary.percent}%).`,
@@ -77,15 +79,22 @@ export function generatePRD(workspace: Workspace, workflow: Workflow): string {
 
   lines.push("");
   lines.push("## 2. Tech Stack & Konteks");
-  lines.push("### Tech stack");
-  lines.push(...renderList(project.techStack));
-  lines.push("");
-  lines.push("### Konteks repo");
-  lines.push("");
-  lines.push(project.repoContext);
-  lines.push("");
-  lines.push("### Aturan global (non-negotiable)");
-  lines.push(...renderList(project.globalRules, "1."));
+  if (project.techStack.length > 0) {
+    lines.push("### Tech stack");
+    lines.push(...renderList(project.techStack));
+    lines.push("");
+  }
+  if (project.repoContext.trim().length > 0) {
+    lines.push("### Konteks repo");
+    lines.push("");
+    lines.push(project.repoContext);
+    lines.push("");
+  }
+  if (project.globalRules.length > 0) {
+    lines.push("### Aturan global (non-negotiable)");
+    lines.push(...renderList(project.globalRules, "1."));
+    lines.push("");
+  }
 
   lines.push("");
   lines.push("## 3. Scope & Non-Goals");

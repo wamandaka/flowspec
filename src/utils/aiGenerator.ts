@@ -142,20 +142,24 @@ export function buildWorkflowGenerationMessages(
     "- Jangan mengarang statistik, testimoni, atau klaim performa.",
   ].join("\n");
 
-  const user = [
-    `Ide aplikasi: ${idea}`,
-    "",
-    `Proyek aktif: ${project.name}`,
-    `Deskripsi proyek: ${project.description}`,
-    `Tech stack: ${project.techStack.join(", ")}`,
-    `Konteks repo: ${project.repoContext}`,
-    "Aturan global yang harus dipatuhi:",
-    ...project.globalRules.map((rule, index) => `${index + 1}. ${rule}`),
-  ].join("\n");
+  const user = [`Ide aplikasi: ${idea}`, "", `Proyek aktif: ${project.name}`];
+  if (project.description.trim().length > 0) {
+    user.push(`Deskripsi proyek: ${project.description}`);
+  }
+  if (project.techStack.length > 0) {
+    user.push(`Tech stack: ${project.techStack.join(", ")}`);
+  }
+  if (project.repoContext.trim().length > 0) {
+    user.push(`Konteks repo: ${project.repoContext}`);
+  }
+  if (project.globalRules.length > 0) {
+    user.push("Aturan global yang harus dipatuhi:");
+    user.push(...project.globalRules.map((rule, index) => `${index + 1}. ${rule}`));
+  }
 
   return [
     { role: "system", content: system },
-    { role: "user", content: user },
+    { role: "user", content: user.join("\n") },
   ];
 }
 
