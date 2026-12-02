@@ -1,0 +1,8 @@
+[debug] [2026-12-02T05:34:30.960Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T05:34:30.964Z] > authorizing via signed-in user (kangpiscok122@gmail.com)
+[debug] [2026-12-02T05:34:31.037Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T05:34:31.037Z] > authorizing via signed-in user (kangpiscok122@gmail.com)
+[debug] [2026-12-02T05:34:31.061Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T05:34:31.062Z] > authorizing via signed-in user (kangpiscok122@gmail.com)
+[debug] [2026-12-02T05:38:33.342Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T05:38:33.342Z] > authorizing via signed-in user (kangpiscok122@gmail.com)
